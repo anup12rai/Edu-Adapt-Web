@@ -1,0 +1,7 @@
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.day,.weekday{min-width:0;padding:8px;font-size:12px}
+.weekday{text-align:center;font-weight:700;color:var(--muted)}
+.day{background:#f8f8fd;border:1px solid var(--line);border-radius:9px;min-height:90px;overflow-wrap:anywhere}
+.day.today{border-color:var(--purple)}
+.day .event{background:var(--soft);padding:4px;border-radius:5px;margin-top:4px;font-size:11px}
+.timer{font-size:clamp(44px,8vw,76px);font-variant-numeric:tabular-nums;letter-spacing:-3px;color:var(--deep);margin:16px 0}

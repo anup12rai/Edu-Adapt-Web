@@ -1,0 +1,45 @@
+[
+  {"code":"CACS251","title":"Operating System","credits":3,"units":[
+    ["Introduction to Operating System",2,"History and generations|Resource manager and extended machine|Types and functions"],
+    ["Operating System Structure",2,"Layered systems and kernels|Monolithic and microkernels|Client-server model|Virtual machines and shell"],
+    ["Process Management",15,"Process model and states|Process control blocks|Process creation and termination|Threads and multithreading models|Inter-process communication|Synchronization and mutual exclusion|Semaphores and monitors|Classical synchronization problems|Scheduling criteria|CPU scheduling algorithms|Scheduling numerical examples"],
+    ["Deadlocks",4,"Resources and deadlock conditions|Resource allocation graphs|Prevention and avoidance|Banker’s algorithm|Detection and recovery"],
+    ["Memory Management",7,"Memory hierarchy and address spaces|Swapping and allocation|Fragmentation and compaction|Paging and page tables|Demand paging|Page replacement algorithms|Thrashing and segmentation"],
+    ["Input and Output Device Management",4,"I/O hardware and controllers|Memory mapped I/O and DMA|Interrupt driven I/O|Device drivers and software layers|Disk scheduling"],
+    ["File System Interface Management",2,"File naming and attributes|File operations and access methods|Directory structures|File protection and access models"],
+    ["Security Management",3,"Operating system security concepts|Authentication and authorization|Program and system threats"],
+    ["Distributed Operating System",4,"Distributed system concepts|Communication and message passing|Remote procedure calls|Distributed processes and clocks"],
+    ["Case Study",2,"DOS and Windows overview|Unix overview|Linux overview"]]},
+  {"code":"CACS252","title":"Numerical Methods","credits":3,"units":[
+    ["Solution of Nonlinear Equations",10,"Errors in computing|Bisection method|False position method|Newton-Raphson method|Fixed point iteration and convergence"],
+    ["Interpolation and Approximation",8,"Interpolation errors|Lagrange interpolation|Newton differences and divided differences|Cubic splines|Least squares approximation"],
+    ["Numerical Differentiation and Integration",5,"Numerical differentiation|Newton differentiation formulas|Trapezoidal and Simpson rules|Romberg and double integration"],
+    ["Linear Algebraic Equations",10,"Matrix properties and consistency|Gaussian elimination|Gauss-Jordan method|Matrix inverse and factorization|Jacobi and Gauss-Seidel iteration|Power method"],
+    ["Ordinary Differential Equations",7,"Initial value problems|Taylor and Picard methods|Euler and Heun methods|Runge-Kutta methods|Boundary value and shooting methods"],
+    ["Partial Differential Equations",5,"Introduction to PDEs|Difference equations|Laplacian and Poisson equations"]]},
+  {"code":"CACS253","title":"Software Engineering","credits":3,"units":[
+    ["Introduction",4,"Software types and attributes|Software engineering costs|Challenges and professional practice"],
+    ["Software Development Process Model",8,"Waterfall and evolutionary models|Component based development|Incremental and spiral models|Agile and extreme programming|Prototyping and RUP|CASE tools"],
+    ["Software Requirement Analysis and Specification",10,"Functional and nonfunctional requirements|Requirement elicitation|Use cases and scenarios|Validation and specification|Feasibility"],
+    ["Software Design",10,"Abstraction and architecture|Cohesion and coupling|Information hiding|Architectural models|Modular decomposition|Interface design and evaluation"],
+    ["Coding",2,"Language and tool selection|Good programming practices"],
+    ["Software Testing and Quality Assurance",6,"Verification and validation|Black box and white box testing|Testing levels and regression|Test case design|Quality management and standards"],
+    ["Software Maintenance",3,"Types of maintenance|Reengineering|Configuration management and versioning"],
+    ["Managing Software Projects",2,"Project planning and estimation|Scheduling and risk|Managing people"]]},
+  {"code":"CACS254","title":"Scripting Language","credits":3,"units":[
+    ["Client Side Scripting",15,"JavaScript syntax and embedding|Operators and control structures|Arrays and functions|Browser objects and DOM|Event handling|Forms and validation|Cookies and regular expressions"],
+    ["Server Side Scripting with Database Connectivity",15,"PHP syntax and variables|Control structures and functions|Forms and request data|Files and sessions|MySQL connectivity|SQL data manipulation|Aggregation and joins"],
+    ["Advanced Server Side Scripting",15,"PHP classes and objects|Inheritance and polymorphism|Exception handling|AJAX concepts|Content management systems|Joomla extensions and MVC|WordPress themes and administration"]]},
+  {"code":"CACS255","title":"Database Management System","credits":3,"units":[
+    ["Introduction to DBMS",3,"DBMS objectives|Advantages and limitations|Applications"],
+    ["Database Design, Architecture and Model",6,"Database design process|Architecture and data independence|Database languages and models|Entity relationship diagrams|Mapping ER diagrams to tables"],
+    ["Relational Database Model",4,"Relational schemas|Keys and relationships|Relational algebra operations|Joins"],
+    ["Database Normalization",4,"Functional dependencies|First and second normal forms|Third normal form and BCNF|Fourth normal form"],
+    ["Creating and Altering Database and Tables",6,"SQL database creation|Tables and constraints|Altering and dropping objects"],
+    ["Manipulating and Querying Data",8,"Insert and select|Filtering and grouping|Joins and nested queries|Update and delete|Views"],
+    ["Stored Procedures, Triggers and Indexing",5,"Stored procedures and parameters|Triggers|Transactions|Index concepts"],
+    ["Query Processing and Security",5,"Query processing and cost|Query optimization|Database administration|Access control concepts"],
+    ["Transaction and Concurrency Control",4,"Transaction properties|Isolation levels|Serializability|Lock based protocols|Deadlock handling"]]},
+  {"code":"CAPJ256","title":"Project I","credits":2,"units":[
+    ["Suggested project milestones",null,"Select a project topic|Prepare and defend proposal|Develop core features|Test and document|Prepare final presentation and viva"]]}
+]

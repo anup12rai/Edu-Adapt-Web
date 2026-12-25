@@ -1,0 +1,18 @@
+.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+.sidebar{background:#242047;color:#eceaff;padding:30px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:750;letter-spacing:-1px}
+.mark{width:40px;height:40px;border-radius:13px;background:#8275ff;display:grid;place-items:center;color:white}
+.brand small{display:block;font-size:10px;letter-spacing:1.6px;font-weight:600;color:#c4bfff;text-transform:uppercase}
+.nav-label{margin:38px 12px 12px;color:#aaa5d2;font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}
+nav{display:grid;gap:5px}
+nav button,.side-bottom button{display:flex;align-items:center;gap:12px;color:#d6d3ef;background:transparent;text-align:left;padding:12px;border-radius:10px;font-weight:550}
+nav button.active{background:#5146a7;color:white}
+nav button:hover,.side-bottom button:hover{background:#3e376e;color:white}
+svg.icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.side-bottom{margin-top:auto;border-top:1px solid #49436d;padding-top:16px}
+.main{padding:32px clamp(20px,4vw,64px) 60px;min-width:0;max-width:1600px;width:100%;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
+.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;color:var(--purple)}
+.top .date{color:var(--muted);font-size:13px;margin-top:5px}
+.avatar{width:40px;height:40px;border-radius:50%;background:#e3dfff;color:var(--deep);font-weight:750;display:grid;place-items:center}
+.identity{display:flex;align-items:center;gap:10px;font-weight:650}

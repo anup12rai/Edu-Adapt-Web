@@ -1,0 +1,3 @@
+-- User accounts are created through registration.
+-- The TU semester catalog is imported per student from catalog.json.
+-- No shared student credentials or personal study records are seeded.
