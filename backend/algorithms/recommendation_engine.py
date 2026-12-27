@@ -1,8 +1,8 @@
-def recommend(risk, days, remaining):
+def recommend(risk, remaining):
     if not remaining:
-        return "All topics are complete. Schedule a short review."
+        return "All topics are complete. Review briefly."
     if risk == "High":
-        return "This subject needs more focus. Study its highest-priority topics before the deadline."
+        return "This subject needs more focus. Prioritize its upcoming topics."
     if risk == "Medium":
-        return "Give this subject a focused study block and review difficult topics."
-    return "Keep a steady study routine and revisit completed topics."
+        return "Schedule a focused block for difficult or under-studied topics."
+    return "Maintain your study routine and review regularly."

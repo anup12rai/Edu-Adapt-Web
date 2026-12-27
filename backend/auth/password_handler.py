@@ -3,13 +3,14 @@ import hmac
 import secrets
 
 
-def password_hash(password, salt=None):
+def hash_password(password, salt=None):
     salt = salt or secrets.token_hex(16)
-    digest = hashlib.pbkdf2_hmac("sha256", password.encode(), bytes.fromhex(salt), 600000).hex()
-    return salt + ":" + digest
+    digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), bytes.fromhex(salt), 600000)
+    return salt + ":" + digest.hex()
 
-def verify(password, stored):
+
+def check_password(password, stored):
     try:
-        return hmac.compare_digest(password_hash(password, stored.split(":")[0]), stored)
-    except ValueError:
+        return hmac.compare_digest(hash_password(password, stored.split(":")[0]), stored)
+    except (ValueError, TypeError, AttributeError):
         return False

@@ -1,6 +1,6 @@
-from backend.models.notification_model import upcoming_deadlines
+from backend.models.notification_model import deadline_reminders
+from backend.utils import today
 
 
-def notifications(uid):
-    return [{"subject_id": s["id"], "message": s["name"] + " has unfinished work.",
-             "deadline": s["deadline"]} for s in upcoming_deadlines(uid)]
+def notifications(subjects, analysis):
+    return deadline_reminders(subjects, analysis, today())

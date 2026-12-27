@@ -1,7 +1,7 @@
 from http.cookies import SimpleCookie
 
 
-def session_token(cookie_header):
+def read_session(header):
     cookies = SimpleCookie()
-    cookies.load(cookie_header or "")
+    cookies.load(header or "")
     return cookies["eduadapt"].value if "eduadapt" in cookies else ""

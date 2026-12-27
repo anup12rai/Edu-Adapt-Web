@@ -1,6 +1,5 @@
 import json
 
 
-def json_response(status, payload, extra=()):
-    headers = [("Content-Type", "application/json; charset=utf-8"), ("Cache-Control", "no-store"), *extra]
-    return status, headers, json.dumps(payload, ensure_ascii=False).encode("utf-8")
+def json_body(payload):
+    return json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")

@@ -1,7 +1,5 @@
 # Architecture
 
-The presentation layer consists of static HTML pages, CSS and JavaScript under `frontend`.
+The browser loads static HTML, CSS and JavaScript from the Python HTTP server or XAMPP Apache. Browser requests go to `api.cgi` as JSON. The request handler reads the session cookie and calls the explicit router. Controllers invoke services, which use models and the MySQL command-line client.
 
-The application layer under `backend` routes requests to controllers and services. Models read and write database records. Algorithms calculate priorities, risks, recommendations and estimates.
-
-The data layer uses MySQL-compatible SQL in `database`. Python invokes the XAMPP MySQL client. Apache can run the CGI entry point, or the built-in Python HTTP server can serve the same application locally.
+The planning algorithms work with subject, topic, task and session records. Calendar projections and PDF generation use the same scheduling rules.

@@ -1,8 +1,9 @@
 import json
+from backend.utils.validation import ApiError
 
 
 def decode_request(body):
     payload = json.loads(body)
-    if not isinstance(payload, dict) or not isinstance(payload.get("data", {}), dict):
-        raise ValueError("Invalid request.")
+    if not isinstance(payload, dict):
+        raise ApiError("Invalid request.")
     return payload

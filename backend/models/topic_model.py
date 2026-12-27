@@ -1,9 +1,5 @@
-from backend.database.query import rows
-
-
-def topics(uid):
-    return rows("FROM topics t JOIN units n ON n.id=t.unit_id JOIN subjects s ON s.id=n.subject_id "
-                f"WHERE s.user_id={uid} ORDER BY s.id,n.id,t.id",
-                {"id": "t.id", "name": "t.name", "unit_id": "n.id", "unit": "n.name",
-                 "subject_id": "s.id", "subject": "s.name", "minutes": "t.minutes",
-                 "weight": "t.weight", "done": "t.done"})
+def list_topics(db, uid):
+    return db.all("SELECT t.id,t.unit_id,s.id AS subject_id,s.name AS subject,n.name AS unit,"
+                  "t.name,t.minutes,t.weight,t.done FROM topics t JOIN units n ON n.id=t.unit_id "
+                  "JOIN subjects s ON s.id=n.subject_id WHERE s.user_id=? ORDER BY t.id", (uid,),
+                  ("id", "unit_id", "subject_id", "subject", "unit", "name", "minutes", "weight", "done"))

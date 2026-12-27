@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 config.local.json
 eduadapt-apache.conf
+.local-test/
+.rewrite-backup/
+gateway.cgi

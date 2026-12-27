@@ -1,1 +1,13 @@
-:root{--ink:#20233d;--muted:#666b83;--purple:#6054d9;--deep:#302774;--line:#e4e5ef;--bg:#f6f6fb;--white:#fff;--soft:#eeecff;--green:#197b63}
+:root {
+  --ink:#192e35;
+  --muted:#5c7076;
+  --paper:#f4f7f5;
+  --surface:#fff;
+  --line:#dce6e1;
+  --accent:#08765c;
+  --accent-dark:#075440;
+  --wash:#e2f3eb;
+  --sidebar:#18383b;
+  --radius:16px;
+  --shadow:0 4px 18px rgba(25,46,53,.05);
+}
