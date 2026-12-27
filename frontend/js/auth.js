@@ -15,3 +15,6 @@ function authView(mode){
     '<p class="switch">'+(register?'Already registered? ':'New to EduAdapt? ')+
     '<a href="'+(register?'login':'register')+'.html">'+(register?'Log in':'Create account')+'</a></p></section></main>';
 }
+
+
+//todo: marketing page and auth page UI
