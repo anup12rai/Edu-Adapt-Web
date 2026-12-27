@@ -1,10 +1,17 @@
-function auth(){
-  state=null;
-  root.innerHTML='<main class="auth"><div class="card auth-card">'+brand()+
-    '<h1>'+(authMode==='login'?'Welcome back':'Create your account')+'</h1><p class="muted">Your academic planning workspace.</p>'+
-    '<form id="auth-form">'+(authMode==='register'?field('Name','name','text','','required maxlength="100"'):'')+
-    field('Email','email','email','','required')+field('Password','password','password','','required minlength="8" maxlength="128"')+
-    '<button class="primary">'+(authMode==='login'?'Log in':'Create account')+'</button></form>'+
-    '<p class="auth-switch">'+(authMode==='login'?'New to EduAdapt? ':'Already registered? ')+
-    '<button class="link" data-act="switch-auth">'+(authMode==='login'?'Create account':'Log in')+'</button></p></div></main>';
+function authView(mode){
+  const register=mode==='register';
+  if(mode==='index')return '<main class="auth-screen"><section class="card auth-card">'+brand()+
+    '<div class="eyebrow">Academic planning</div><h1>Make room for focused study.</h1>'+
+    '<p class="muted" style="margin:10px 0 20px">Plan your semester, track your progress and prepare for exams.</p>'+
+    '<div class="actions">'+link('Log in','login')+link('Create account','register','secondary')+'</div></section></main>';
+  return '<main class="auth-screen"><section class="card auth-card">'+brand()+
+    '<h1>'+(register?'Create account':'Welcome back')+'</h1><p class="muted">'+
+    (register?'Set up your personal study workspace.':'Log in to your study workspace.')+'</p>'+
+    '<div id="auth-message"></div><form data-submit="'+mode+'">'+
+    (register?field('Name','name','text','','required maxlength="100" autocomplete="name"'):'')+
+    field('Email','email','email','','required autocomplete="email"')+
+    field('Password','password','password','','required minlength="8" maxlength="128" autocomplete="'+(register?'new-password':'current-password')+'"')+
+    '<button class="btn" type="submit">'+(register?'Create account':'Log in')+'</button></form>'+
+    '<p class="switch">'+(register?'Already registered? ':'New to EduAdapt? ')+
+    '<a href="'+(register?'login':'register')+'.html">'+(register?'Log in':'Create account')+'</a></p></section></main>';
 }

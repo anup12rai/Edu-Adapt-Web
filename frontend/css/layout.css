@@ -1,18 +1,33 @@
-.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
-.sidebar{background:#242047;color:#eceaff;padding:30px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:750;letter-spacing:-1px}
-.mark{width:40px;height:40px;border-radius:13px;background:#8275ff;display:grid;place-items:center;color:white}
-.brand small{display:block;font-size:10px;letter-spacing:1.6px;font-weight:600;color:#c4bfff;text-transform:uppercase}
-.nav-label{margin:38px 12px 12px;color:#aaa5d2;font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700}
-nav{display:grid;gap:5px}
-nav button,.side-bottom button{display:flex;align-items:center;gap:12px;color:#d6d3ef;background:transparent;text-align:left;padding:12px;border-radius:10px;font-weight:550}
-nav button.active{background:#5146a7;color:white}
-nav button:hover,.side-bottom button:hover{background:#3e376e;color:white}
-svg.icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.side-bottom{margin-top:auto;border-top:1px solid #49436d;padding-top:16px}
-.main{padding:32px clamp(20px,4vw,64px) 60px;min-width:0;max-width:1600px;width:100%;margin:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}
-.eyebrow{font-size:11px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;color:var(--purple)}
-.top .date{color:var(--muted);font-size:13px;margin-top:5px}
-.avatar{width:40px;height:40px;border-radius:50%;background:#e3dfff;color:var(--deep);font-weight:750;display:grid;place-items:center}
-.identity{display:flex;align-items:center;gap:10px;font-weight:650}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button,a{cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #43aa8e;outline-offset:2px}
+.workspace{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--sidebar);color:#e6f2ed;padding:26px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-size:24px;font-weight:750;letter-spacing:-1px;color:inherit}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#45c49b;color:#10342a}
+.brand small{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:650;opacity:.75}
+.sidebar nav{display:grid;gap:5px}
+.nav-link{display:flex;align-items:center;gap:11px;padding:10px 12px;color:#c6dcd5;border-radius:9px;font-weight:550}
+.nav-link.active,.nav-link:hover{background:#28564e;color:#fff}
+.side-footer{margin-top:auto;border-top:1px solid #42605d;padding-top:14px}
+.main{width:100%;max-width:1500px;margin:auto;padding:28px clamp(18px,4vw,62px) 55px;min-width:0}
+.topbar,.page-heading,.section-head,.row,.actions{display:flex;align-items:center;gap:12px}
+.topbar,.page-heading,.section-head,.row{justify-content:space-between}
+.topbar{margin-bottom:26px}
+.page-heading,.section-head{margin-bottom:18px}
+.actions{flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.stack{display:grid;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.4vw,40px);letter-spacing:-1.6px;line-height:1.16}
+h2{font-size:21px;letter-spacing:-.6px}
+h3{font-size:17px}
+.muted,.small{color:var(--muted)}
+.small{font-size:13px}
+.page-heading p{margin-top:5px}

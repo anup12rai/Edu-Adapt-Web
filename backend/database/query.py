@@ -1,21 +1,33 @@
-import datetime as dt
-import json
-from backend.database.connection import execute
+import math
 
 
-
-def literal(value):
+def quote(value):
     if value is None:
         return "NULL"
-    if isinstance(value, int):
+
+    if isinstance(value, bool):
+        return "1" if value else "0"
+
+    if isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            raise ValueError("Invalid number.")
         return str(value)
-    return "CONVERT(0x" + str(value).encode("utf-8").hex() + " USING utf8mb4)" if str(value) else "''"
 
-def sql(statement):
-    return execute(statement)
+    raw = str(value).encode("utf-8").hex()
 
-def rows(query, fields):
-    # Each result row is a JSON object, preserving Unicode and embedded newlines.
-    pairs = ",".join("'" + key + "'," + expression for key, expression in fields.items())
-    result = sql("SELECT JSON_OBJECT(" + pairs + ") " + query)
-    return [json.loads(line) for line in result.splitlines()] if result else []
+    return (
+        f"CONVERT(X'{raw}' USING utf8mb4) COLLATE utf8mb4_unicode_ci"
+        if raw else "''"
+    )
+
+
+def bind(statement, values):
+    parts = statement.split("?")
+
+    if len(parts) != len(values) + 1:
+        raise ValueError("Incorrect SQL parameter count.")
+
+    return "".join(
+        part + (quote(values[i]) if i < len(values) else "")
+        for i, part in enumerate(parts)
+    )

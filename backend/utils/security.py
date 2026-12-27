@@ -1,5 +1,5 @@
 import secrets
 
 
-def session_id():
+def session_token():
     return secrets.token_hex(32)

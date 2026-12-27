@@ -5,6 +5,3 @@
 @import url("dashboard.css");
 @import url("planner.css");
 @import url("responsive.css");
-
-a{text-decoration:none}
-button:disabled{opacity:.5;cursor:not-allowed}

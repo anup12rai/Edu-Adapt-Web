@@ -1,4 +1,4 @@
-"""Small text PDF writer using the built-in PDF Helvetica font."""
+"""Minimal printable PDF output using the standard PDF Helvetica font."""
 import textwrap
 import unicodedata
 
@@ -6,14 +6,14 @@ import unicodedata
 def make_pdf(lines):
     wrapped = []
     for line in lines:
-        ascii_line = unicodedata.normalize("NFKD", str(line)).encode("ascii", "replace").decode("ascii")
-        wrapped.extend(textwrap.wrap(ascii_line, width=88) or [""])
-    pages = [wrapped[i:i + 48] for i in range(0, len(wrapped), 48)] or [[]]
-    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"", b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+        line = unicodedata.normalize("NFKD", str(line)).encode("ascii", "replace").decode("ascii")
+        wrapped.extend(textwrap.wrap(line, width=88) or [""])
+    pages = [wrapped[i:i+48] for i in range(0, len(wrapped), 48)] or [[]]
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"",
+               b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
     ids = []
     for page in pages:
-        page_id = len(objects) + 1
-        stream_id = page_id + 1
+        page_id, stream_id = len(objects)+1, len(objects)+2
         ids.append(page_id)
         commands = ["BT /F1 10 Tf 14 TL 42 795 Td"]
         for line in page:
@@ -24,8 +24,7 @@ def make_pdf(lines):
         objects.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents {stream_id} 0 R >>".encode())
         objects.append(f"<< /Length {len(stream)} >>\nstream\n".encode() + stream + b"\nendstream")
     objects[1] = f"<< /Type /Pages /Count {len(ids)} /Kids [{' '.join(str(i)+' 0 R' for i in ids)}] >>".encode()
-    out = bytearray(b"%PDF-1.4\n")
-    offsets = [0]
+    out, offsets = bytearray(b"%PDF-1.4\n"), [0]
     for i, obj in enumerate(objects, 1):
         offsets.append(len(out))
         out.extend(f"{i} 0 obj\n".encode() + obj + b"\nendobj\n")

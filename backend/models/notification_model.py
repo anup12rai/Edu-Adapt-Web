@@ -1,10 +1,10 @@
-from backend.models.subject_model import subjects
-from backend.models.topic_model import topics
 import datetime as dt
 
 
-def upcoming_deadlines(uid):
-    pending = {t["subject_id"] for t in topics(uid) if not t["done"]}
-    today = dt.date.today()
-    return [s for s in subjects(uid) if s["id"] in pending and s["deadline"] and
-            (dt.date.fromisoformat(s["deadline"]) - today).days <= 7]
+def deadline_reminders(subjects, analysis, day):
+    result = []
+    for subject, stats in zip(subjects, analysis):
+        deadline = subject["deadline"]
+        if deadline and stats["remaining"] and (dt.date.fromisoformat(deadline) - day).days <= 7:
+            result.append({"message": subject["name"] + " has unfinished work.", "deadline": deadline})
+    return result

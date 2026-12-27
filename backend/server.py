@@ -1,6 +1,6 @@
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from backend.config import ROOT
-from backend.request_handler import respond
+from backend.request_handler import MAX_BODY, respond
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -12,21 +12,25 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return
         try:
-            length = int(self.headers.get("Content-Length", "0"))
+            size = int(self.headers.get("Content-Length", "0"))
         except ValueError:
+            size = 0
+        if not 0 < size <= MAX_BODY:
             self.send_error(400)
             return
-        if not 0 < length <= 65536:
-            self.send_error(413)
-            return
-        status, headers, body = respond(self.rfile.read(length), self.headers.get("Cookie"))
+        status, headers, body = respond(self.rfile.read(size), self.headers.get("Cookie", ""))
         self.send_response(status)
-        for key, value in headers:
-            self.send_header(key, value)
+        for name, value in headers:
+            self.send_header(name, value)
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 
 
 def serve(port=8000):
-    print(f"EduAdapt is available at http://127.0.0.1:{port}")
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
+        print(f"EduAdapt: http://127.0.0.1:{port}", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass

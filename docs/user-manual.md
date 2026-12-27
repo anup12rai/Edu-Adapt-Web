@@ -1,10 +1,7 @@
 # User manual
 
-1. Register from the landing page and open Subjects.
-2. Add your own subjects or select Import TU BCA Semester 4. Edit priorities, credits, deadlines and topic estimates as needed.
-3. Set daily study minutes in Profile.
-4. Open Planner and generate today's batch. Complete each task before generating more.
-5. Use Calendar to review projected work and download the next week or month as a PDF.
-6. Log focused study time in Focus. Review progress and recommendations in Analytics.
-7. In Simulation, record practice grade points and enter a GPA target and study scenario. The estimate is illustrative.
-8. Save weekly notes in Reflection. Use Profile to log out or permanently delete your account.
+Register, then add subjects or import the semester catalog. Expand a unit to edit its topics. Set a daily study budget in Profile.
+
+Generate a plan in Planner. Complete outstanding blocks to unlock another batch. Calendar shows projected work and offers PDF downloads for offline tracking. Mark completed work in the app to update analytics.
+
+Use Focus to time and log study sessions. Record practice grade points in Simulation before calculating a GPA scenario. Save weekly notes in Reflection. Profile contains logout and account deletion.

@@ -1,12 +1,6 @@
-import datetime as dt
-from backend.services.analytics_service import dashboard
+from backend.algorithms.planning import analyze
+from backend.utils import today
 
 
-
-
-def handle(action, data, user=None, token=''):
-    uid = user['id'] if user else None
-    if action == 'analytics':
-        return {'analysis': dashboard(uid)['analysis']}
-        return {'ok': True}
-    raise ValueError('Unknown action.')
+def handle(academic):
+    return {"analysis": analyze(academic.subjects(), academic.topics(), academic.tasks(), academic.sessions(), today())}
