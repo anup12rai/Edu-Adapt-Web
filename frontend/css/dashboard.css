@@ -3,7 +3,7 @@
 .hero>div{position:relative;z-index:1;max-width:75%}
 .hero .eyebrow,.hero p{color:#d3f5e3}
 .hero p{margin:8px 0 14px}
-.hero .btn{background:white;color:var(--accent-dark)}
+.hero .btn{background:white;color:#075440}
 .stat{padding:18px}
 .stat .icon{color:var(--accent)}
 .stat strong{display:block;font-size:27px;letter-spacing:-1px;margin-top:8px}

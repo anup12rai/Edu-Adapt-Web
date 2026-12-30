@@ -2,7 +2,7 @@
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-scripts = ["api", "utils", "auth", "dashboard", "subjects", "planner", "calendar",
+scripts = ["api", "utils", "avatars", "auth", "dashboard", "subjects", "planner", "calendar",
            "analytics", "pomodoro", "simulation", "reflection", "profile", "notifications", "main"]
 tags = "".join(f'<script defer src="js/{name}.js"></script>' for name in scripts)
 for page in ["index", "login", "register", "dashboard", "subjects", "planner", "calendar",
@@ -13,6 +13,7 @@ for page in ["index", "login", "register", "dashboard", "subjects", "planner", "
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EduAdapt · {page.title()}</title>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/main.css">
   {tags}
 </head>

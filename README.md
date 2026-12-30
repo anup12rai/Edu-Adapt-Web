@@ -49,7 +49,7 @@ python run.py --init
 python run.py
 ```
 
-The first command checks the MySQL connection. The second creates missing tables and adds missing optional subject columns. It does not drop existing tables or accounts. The last command starts the local Python server.
+The first command checks the MySQL connection. The second creates missing tables and adds missing optional columns. Run it again after updating the project. It does not drop existing tables or accounts. The last command starts the local Python server.
 
 Open **http://127.0.0.1:8000/** in your browser. Choose **Create account**, then log in. Use the same browser and address throughout the session. Stop the server with Ctrl+C.
 
