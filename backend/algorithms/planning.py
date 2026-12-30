@@ -159,7 +159,7 @@ def ranked_topics(subjects, topics, tasks, sessions, day):
 
 
 def analyze(subjects, topics, tasks, sessions, day):
-    """Analyze subject progress and study risk."""
+    """Calculate subject progress and study risk."""
 
     remaining = remaining_work(topics, tasks)
 
@@ -172,11 +172,19 @@ def analyze(subjects, topics, tasks, sessions, day):
             if topic["subject_id"] == subject["id"]
         ]
 
-        total = sum(topic["minutes"] for topic in items)
+        total = sum(
+            topic["minutes"] for topic in items
+        )
 
         left = sum(
-            remaining[topic["id"]]
-            for topic in items
+            remaining[topic["id"]] for topic in items
+        )
+
+        completed = max(0, total - left)
+
+        percent = (
+            round(completed * 100 / total)
+            if total > 0 else 0
         )
 
         days = (
@@ -205,10 +213,9 @@ def analyze(subjects, topics, tasks, sessions, day):
         result.append({
             "subject_id": subject["id"],
             "name": subject["name"],
-            "percent": (
-                round(100 * (total - left) / total)
-                if total else 0
-            ),
+            "percent": percent,
+            "completed": completed,
+            "total": total,
             "remaining": left,
             "focus_minutes": focus,
             "risk": risk,
