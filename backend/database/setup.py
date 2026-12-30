@@ -9,10 +9,12 @@ def initialize():
     schema = schema.replace("DATABASE IF NOT EXISTS eduadapt", f"DATABASE IF NOT EXISTS `{name}`")
     schema = schema.replace("USE eduadapt;", f"USE `{name}`;")
     database.script(schema, use_database=False)
-    # Upgrade the two optional subject fields used by earlier EduAdapt versions.
-    for column, definition in [("credits", "INT NULL"), ("course_code", "VARCHAR(20) NULL")]:
+    # Upgrade optional fields missing from earlier EduAdapt versions.
+    for table, column, definition in [("subjects", "credits", "INT NULL"),
+                                      ("subjects", "course_code", "VARCHAR(20) NULL"),
+                                      ("users", "avatar", "MEDIUMTEXT NULL")]:
         exists = database.script("SELECT COUNT(*) FROM information_schema.columns "
-                                 f"WHERE table_schema=DATABASE() AND table_name='subjects' AND column_name='{column}';")
+                                 f"WHERE table_schema=DATABASE() AND table_name='{table}' AND column_name='{column}';")
         if exists == "0":
-            database.run(f"ALTER TABLE subjects ADD COLUMN {column} {definition}")
+            database.run(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
     print(f"Database {name} is ready.")

@@ -19,7 +19,7 @@ function render(){
     navigation.map(([id,label])=>'<a class="nav-link '+(id===page?'active':'')+'" href="'+id+'.html">'+icon(id)+label+'</a>').join('')+
     '</nav><div class="side-footer">'+btn('Log out','logout','','secondary')+'</div></aside>'+
     '<main class="main"><header class="topbar"><div><div class="eyebrow">Academic workspace</div>'+
-    '<div class="small">'+formatDate(app.data.today)+'</div></div><a href="profile.html" class="badge">'+e(app.data.user.name)+'</a></header>'+
+    '<div class="small">'+formatDate(app.data.today)+'</div></div><a href="profile.html" class="user-chip" title="Open profile">'+avatar(app.data.user.avatar)+'<span>'+e(app.data.user.name)+'</span></a></header>'+
     (views[page]||dashboardView)()+'</main></div>';
 }
 async function refresh(){
@@ -86,6 +86,8 @@ async function actionClick(action,id){
     case 'timer25':resetFocus(1500);return;
     case 'timer5':resetFocus(300);return;
     case 'logout':await request('logout');location.href='login.html';return;
+    case 'avatar_upload':document.querySelector('#avatar-file').click();return;
+    case 'avatar_pick':await saveAvatar(id==='default'?null:'icon:'+id);return;
     case 'delete_account':
       showModal('Delete account','delete_account','<p class="muted">This permanently deletes your study records.</p>'+
         field('Current password','password','password','','required autocomplete="current-password"'));return;

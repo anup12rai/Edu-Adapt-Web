@@ -1,4 +1,5 @@
 """Optional isolated XAMPP/MariaDB integration test. Run from the project root."""
+import base64
 import http.cookiejar
 import json
 import os
@@ -113,6 +114,14 @@ def main():
                 assert call("simulate", {"minutes":120,"days":7,"gpa":3.8})["available"]
                 call("reflection", {"note":"Integration test"})
                 call("profile", {"name":"Updated Student","daily_minutes":90})
+                assert call("dashboard")["user"]["avatar"] is None
+                photo = "data:image/jpeg;base64," + base64.b64encode(b"\xff\xd8\xff" + bytes(44000)).decode()
+                for avatar in ("icon:thor", photo):
+                    call("avatar", {"avatar":avatar})
+                    assert call("dashboard")["user"]["avatar"] == avatar
+                call("avatar", {"avatar":"icon:unknown"}, expected=400)
+                call("avatar", {"avatar":None})
+                assert call("dashboard")["user"]["avatar"] is None
                 call("delete_account", {"password":"test-password"})
                 call("dashboard", expected=401)
                 print("MySQL integration: registration, login, import, planning, PDF, simulation and profile passed.")

@@ -38,9 +38,9 @@ class AuthService:
     def current(self, token):
         if len(token) != 64:
             raise ApiError("Please log in.", 401)
-        user = self.db.one("SELECT u.id,u.name,u.email,u.daily_minutes FROM users u "
+        user = self.db.one("SELECT u.id,u.name,u.email,u.daily_minutes,u.avatar FROM users u "
                            "JOIN logins l ON l.user_id=u.id WHERE l.token=? AND l.expires>NOW()",
-                           (token,), ("id", "name", "email", "daily_minutes"))
+                           (token,), ("id", "name", "email", "daily_minutes", "avatar"))
         if not user:
             raise ApiError("Your session has expired. Please log in.", 401)
         return user

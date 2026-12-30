@@ -13,7 +13,7 @@ from backend.middleware.auth_middleware import require_user
 SUBJECT_ACTIONS = {"subject_add", "subject_edit", "subject_delete", "unit_add", "unit_edit", "unit_delete",
                    "topic_add", "topic_edit", "topic_delete", "import"}
 PLANNER_ACTIONS = {"generate", "task_done", "topic_toggle"}
-PROFILE_ACTIONS = {"profile", "logout", "delete_account", "session", "assessment", "reflection"}
+PROFILE_ACTIONS = {"profile", "avatar", "logout", "delete_account", "session", "assessment", "reflection"}
 
 
 def dispatch(action, data, token=""):

@@ -1,5 +1,6 @@
 from backend.utils import text, number
-from backend.models.user_model import update_profile
+from backend.models.user_model import update_profile, update_avatar
+from backend.utils.avatar import avatar_value
 
 
 def handle(action, data, user, db, auth, academic, token):
@@ -8,6 +9,10 @@ def handle(action, data, user, db, auth, academic, token):
         name = text(data.get("name"), "Name", 100)
         minutes = number(data.get("daily_minutes"), "Daily minutes", 15, 720)
         update_profile(db, uid, name, minutes)
+    elif action == "avatar":
+        avatar = avatar_value(data.get("avatar"))
+        update_avatar(db, uid, avatar)
+        return {"ok": True, "avatar": avatar}
     elif action == "logout":
         auth.logout(token)
     elif action == "delete_account":
