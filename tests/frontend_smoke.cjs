@@ -10,7 +10,9 @@ async function check(page){
     if(!elements.has(key))elements.set(key,{innerHTML:'',textContent:'',style:{},open:false});
     return elements.get(key);
   };
-  const context=vm.createContext({document:{querySelector:element,addEventListener(){}},
+  const context=vm.createContext({document:{querySelector:element,addEventListener(){},documentElement:{dataset:{}}},
+    window:{matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){}},
+    localStorage:{getItem:()=>null,setItem(){}},
     location:{pathname:'/'+page+'.html'},fetch:async()=>({ok:true,json:async()=>sample}),
     setTimeout,clearTimeout,setInterval,clearInterval,Date,console});
   const html=fs.readFileSync(path.join(root,page+'.html'),'utf8');
