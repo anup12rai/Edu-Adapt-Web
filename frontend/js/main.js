@@ -15,12 +15,15 @@ function notify(message){
 function render(){
   if(['index','login','register'].includes(page)){root.innerHTML=authView(page);return}
   if(!app.data)return;
+  // Keep the place in the task list when a block is completed.
+  const scrolled=document.querySelector('.task-scroll')?.scrollTop||0;
   root.innerHTML='<div class="workspace"><aside class="sidebar">'+brand()+'<nav>'+
     navigation.map(([id,label])=>'<a class="nav-link '+(id===page?'active':'')+'" href="'+id+'.html">'+icon(id)+label+'</a>').join('')+
     '</nav><div class="side-footer">'+btn('Log out','logout','','secondary')+'</div></aside>'+
     '<main class="main"><header class="topbar"><div><div class="eyebrow">Academic workspace</div>'+
     '<div class="small">'+formatDate(app.data.today)+'</div></div><a href="profile.html" class="user-chip" title="Open profile">'+avatar(app.data.user.avatar)+'<span>'+e(app.data.user.name)+'</span></a></header>'+
     (views[page]||dashboardView)()+'</main></div>';
+  if(scrolled)document.querySelector('.task-scroll').scrollTop=scrolled;
 }
 async function refresh(){
   app.data=await request('dashboard');

@@ -43,6 +43,11 @@ async function check(page){
       {id:5,topic:'E',date:'2026-07-01',minutes:25,done:0,completed_on:null}]`,context);
     if(cards('today')!=='E,C|D|B')throw Error('Planner today tab is wrong: '+cards('today'));
     if(cards('history')!=='C,E|D|B|A')throw Error('Planner history tab is wrong: '+cards('history'));
+    const dash=vm.runInContext('dashboardView()',context);
+    const plan=dash.slice(dash.indexOf('task-scroll'),dash.indexOf('Subject progress'));
+    const names=[...plan.matchAll(/<b>([^<]+)</g)].map(m=>m[1]).join();
+    if(names!=='B,D,E,C'||!dash.includes('<strong>1/4</strong>'))throw Error('Dashboard plan is wrong: '+names);
+    if(!dash.includes('2 unfinished blocks')||!dash.includes('No deadlines set'))throw Error('Dashboard reminders are wrong');
   }
 }
 (async()=>{for(const page of ['index','login','register','dashboard'])await check(page);
