@@ -76,7 +76,7 @@ Restart Apache in XAMPP and open **http://localhost/eduadapt/** . Apache must ha
 1. Create an account and open **Subjects**.
 2. Add your own subjects, units and topics, or select **Import TU BCA Semester 4**. Reimporting skips existing course codes.
 3. Set daily study minutes in **Profile**. Edit topic estimates, subject difficulty, priorities and deadlines as needed.
-4. In **Planner**, generate today's blocks. Complete all outstanding blocks before generating another batch.
+4. In **Planner**, generate today's blocks. The **Today** tab shows today's blocks and any unfinished earlier days; **History** lists every day, newest first. Complete all outstanding blocks before generating another batch.
 5. **Calendar** shows generated and projected blocks. Download the next 7 or 30 days as a printable PDF.
 6. **Focus** provides a timer and session logging. **Analytics** shows completion, focus time, risks and recommendations.
 7. **Simulation** accepts a target GPA, study time and practice grade points. **Reflection** saves weekly notes.

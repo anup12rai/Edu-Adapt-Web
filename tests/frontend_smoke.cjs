@@ -32,6 +32,17 @@ async function check(page){
       app.data.sessions=[{date:'2026-07-01',minutes:10}];
       [...analyticsView().matchAll(/title="(\\d+) total minutes"/g)].map(m=>+m[1]).join()`,context);
     if(minutes!=='0,0,0,0,40,0,35')throw Error('Daily study activity is wrong: '+minutes);
+    // Today: unfinished blocks first, work finished today included, overdue days on their own cards.
+    const cards=tab=>vm.runInContext(`app.plannerTab='${tab}';plannerView().split('<section').slice(1)
+      .map(c=>[...c.matchAll(/<b>([^<]+)</g)].map(m=>m[1]).join()).join('|')`,context);
+    vm.runInContext(`app.data.tasks=[
+      {id:1,topic:'A',date:'2026-06-28',minutes:25,done:1,completed_on:'2026-06-28'},
+      {id:2,topic:'B',date:'2026-06-29',minutes:25,done:0,completed_on:null},
+      {id:3,topic:'C',date:'2026-06-30',minutes:25,done:1,completed_on:'2026-07-01'},
+      {id:4,topic:'D',date:'2026-06-30',minutes:25,done:0,completed_on:null},
+      {id:5,topic:'E',date:'2026-07-01',minutes:25,done:0,completed_on:null}]`,context);
+    if(cards('today')!=='E,C|D|B')throw Error('Planner today tab is wrong: '+cards('today'));
+    if(cards('history')!=='C,E|D|B|A')throw Error('Planner history tab is wrong: '+cards('history'));
   }
 }
 (async()=>{for(const page of ['index','login','register','dashboard'])await check(page);
