@@ -93,8 +93,8 @@ class PlannerService:
             return
 
         self.db.run(
-            "UPDATE tasks SET done=1 WHERE id=? AND done=0",
-            (ident,)
+            "UPDATE tasks SET done=1,completed_on=? WHERE id=? AND done=0",
+            (today().isoformat(), ident)
         )
 
         # Reload data to calculate current completion.
@@ -142,8 +142,8 @@ class PlannerService:
 
         if done:
             self.db.run(
-                "UPDATE tasks SET done=1 WHERE topic_id=?",
-                (ident,)
+                "UPDATE tasks SET done=1,completed_on=? WHERE topic_id=? AND done=0",
+                (today().isoformat(), ident)
             )
         else:
             self.db.run(

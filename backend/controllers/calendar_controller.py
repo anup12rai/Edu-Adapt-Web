@@ -26,7 +26,7 @@ def handle(action, data, planner):
         }
 
     # Only allow 7-day or 30-day PDF exports.
-    if action not in ("calendar_pdf", "calendar_export"):
+    if action != "pdf":
         raise ApiError("Invalid calendar action.")
 
     if days not in (7, 30):

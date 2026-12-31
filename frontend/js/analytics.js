@@ -19,9 +19,11 @@ function analyticsView(){
       .filter(s => s.date === key)
       .reduce((total, s) => total + Number(s.minutes), 0);
 
+    // Count a task on the day it was completed, not the day it was planned.
+    // Tasks completed before that day was recorded use their planned date.
     const completedMinutes = d.tasks
       .filter(t =>
-        t.date === key &&
+        (t.completed_on || t.date) === key &&
         (
           t.done === true ||
           t.done === 1 ||
