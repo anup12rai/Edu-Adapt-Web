@@ -12,4 +12,4 @@
 .bar i{display:block;width:70%;background:var(--accent);border-radius:6px 6px 0 0}
 .bar span{position:absolute;bottom:-21px;font-size:11px;color:var(--muted)}
 /* About eight tasks, then the list scrolls inside its card. */
-.task-scroll{max-height:536px;overflow-y:auto;scrollbar-gutter:stable}
+.task-scroll{max-height:536px;overflow-y:auto;scrollbar-gutter:stable;margin-right:-14px;padding-right:4px}

@@ -1,5 +1,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+/* One slim scrollbar for the page and every scrolling area. */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+html::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--scroll);background-clip:padding-box;border:2px solid transparent;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background-color:var(--scroll-hover)}
+.sidebar{--scroll:#ffffff40;--scroll-hover:#ffffff70}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}}
 button,input,select,textarea{font:inherit}
 button,a{cursor:pointer}
 a{color:var(--accent);text-decoration:none}
