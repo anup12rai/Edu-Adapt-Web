@@ -18,4 +18,7 @@ def initialize():
                                  f"WHERE table_schema=DATABASE() AND table_name='{table}' AND column_name='{column}';")
         if exists == "0":
             database.run(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+    # Reflections used to be saved under Monday; weeks now start on the Sunday before.
+    # A note is left as it is if that Sunday already has one.
+    database.run("UPDATE IGNORE reflections SET week_start=DATE_SUB(week_start,INTERVAL 1 DAY) WHERE WEEKDAY(week_start)=0")
     print(f"Database {name} is ready.")

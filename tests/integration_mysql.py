@@ -126,6 +126,13 @@ def main():
                 call("assessment", {"subject_id":data["subjects"][0]["id"],"grade":3.7})
                 assert call("simulate", {"minutes":120,"days":7,"gpa":3.8})["available"]
                 call("reflection", {"note":"Integration test"})
+                # A note saved under Monday by an earlier version moves to the Sunday before.
+                week = call("dashboard")["week"]
+                assert dt.date.fromisoformat(week).weekday() == 6
+                Database().run("UPDATE reflections SET week_start=DATE_ADD(week_start,INTERVAL 1 DAY)")
+                for _ in range(2):
+                    initialize()
+                    assert call("dashboard")["reflections"] == [{"week":week, "note":"Integration test"}]
                 call("profile", {"name":"Updated Student","daily_minutes":90})
                 assert call("dashboard")["user"]["avatar"] is None
                 photo = "data:image/jpeg;base64," + base64.b64encode(b"\xff\xd8\xff" + bytes(44000)).decode()

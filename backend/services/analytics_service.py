@@ -1,6 +1,5 @@
-import datetime as dt
 from backend.algorithms.planning import analyze
-from backend.utils import today
+from backend.utils import today, week_start
 from backend.services.notification_service import notifications
 
 
@@ -29,7 +28,5 @@ def dashboard(user, data):
         "notifications": notifications(subjects, analysis),
         "reflections": data.reflections(),
         "today": today().isoformat(),
-        "week": (
-            today() - dt.timedelta(days=today().weekday())
-        ).isoformat()
+        "week": week_start()
     }
