@@ -75,8 +75,23 @@ async function actionClick(action,id){
       const t=app.data.topics.find(x=>x.id===n);
       await request(action,{id:n,done:t.done?0:1});await refresh();notify('Topic updated.');return;
     }
-    case 'generate':case 'task_done':
-      await request(action,action==='task_done'?{id:n}:{});await refresh();notify(action==='generate'?'Today’s plan generated.':'Task completed.');return;
+   
+case 'generate':
+  await request('generate');
+  await refresh();
+  notify('Today’s plan generated.');
+  return;
+
+case 'task_done': {
+  const result = await request('task_done', {id: n});
+
+  // Reload dashboard, tasks and updated Analytics calculations.
+  await refresh();
+
+  notify(result.message || 'Task completed successfully.');
+  return;
+}
+
     case 'calendar7':case 'calendar30':
       app.calendarDays=action==='calendar7'?7:30;app.calendarLoading=true;render();
       try{await loadCalendar()}finally{app.calendarLoading=false;render()}return;

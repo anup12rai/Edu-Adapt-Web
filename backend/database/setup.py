@@ -12,7 +12,8 @@ def initialize():
     # Upgrade optional fields missing from earlier EduAdapt versions.
     for table, column, definition in [("subjects", "credits", "INT NULL"),
                                       ("subjects", "course_code", "VARCHAR(20) NULL"),
-                                      ("users", "avatar", "MEDIUMTEXT NULL")]:
+                                      ("users", "avatar", "MEDIUMTEXT NULL"),
+                                      ("tasks", "completed_on", "DATE NULL")]:
         exists = database.script("SELECT COUNT(*) FROM information_schema.columns "
                                  f"WHERE table_schema=DATABASE() AND table_name='{table}' AND column_name='{column}';")
         if exists == "0":

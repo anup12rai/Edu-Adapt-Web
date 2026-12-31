@@ -32,7 +32,6 @@ class PlannerService:
         history = self.data.tasks()
         day = today().isoformat()
 
-        # Prevent duplicate plans while earlier tasks are outstanding.
         if any(
             not task["done"] and task["date"] <= day
             for task in history
@@ -48,17 +47,10 @@ class PlannerService:
                 "All topics are complete. Add more topics to make another plan."
             )
 
-        blocks = allocate(
-            ranked,
-            self.daily,
-            today(),
-            1
-        )
+        blocks = allocate(ranked, self.daily, today(), 1)
 
         if not blocks:
-            raise ApiError(
-                "No study tasks could be generated."
-            )
+            raise ApiError("No study tasks could be generated.")
 
         from backend.database.query import bind
 
@@ -82,51 +74,66 @@ class PlannerService:
         )
 
     def complete_task(self, ident):
-        """Mark a task complete and update its topic if finished."""
+        """Complete a task and update its topic progress."""
 
         ident = self.data.require("task", ident)
 
         task = next(
-            task for task in self.data.tasks()
-            if task["id"] == ident
+            (
+                item for item in self.data.tasks()
+                if item["id"] == ident
+            ),
+            None
         )
+
+        if task is None:
+            raise ApiError("Task not found.")
+
+        if task["done"]:
+            return
 
         self.db.run(
-            "UPDATE tasks SET done=1 WHERE id=?",
-            (ident,)
+            "UPDATE tasks SET done=1,completed_on=? WHERE id=? AND done=0",
+            (today().isoformat(), ident)
         )
+
+        # Reload data to calculate current completion.
+        tasks = self.data.tasks()
 
         topic = next(
-            topic for topic in self.data.topics()
-            if topic["id"] == task["topic_id"]
+            (
+                item for item in self.data.topics()
+                if item["id"] == task["topic_id"]
+            ),
+            None
         )
 
-        completed = sum(
+        if topic is None:
+            raise ApiError("Related topic not found.")
+
+        completed_minutes = sum(
             item["minutes"]
-            for item in self.data.tasks()
+            for item in tasks
             if (
                 item["topic_id"] == topic["id"]
                 and item["done"]
             )
         )
 
-        if completed >= topic["minutes"]:
-            self.db.run(
-                "UPDATE topics SET done=1 WHERE id=?",
-                (topic["id"],)
+        self.db.run(
+            "UPDATE topics SET done=? WHERE id=?",
+            (
+                1 if completed_minutes >= topic["minutes"] else 0,
+                topic["id"]
             )
+        )
 
     def toggle_topic(self, ident, done):
         """Manually mark a topic complete or incomplete."""
 
         ident = self.data.require("topic", ident)
 
-        done = number(
-            done,
-            "Completion",
-            0,
-            1
-        )
+        done = number(done, "Completion", 0, 1)
 
         self.db.run(
             "UPDATE topics SET done=? WHERE id=?",
@@ -135,8 +142,8 @@ class PlannerService:
 
         if done:
             self.db.run(
-                "UPDATE tasks SET done=1 WHERE topic_id=?",
-                (ident,)
+                "UPDATE tasks SET done=1,completed_on=? WHERE topic_id=? AND done=0",
+                (today().isoformat(), ident)
             )
         else:
             self.db.run(
@@ -147,36 +154,24 @@ class PlannerService:
     def calendar(self, days):
         """Generate a subject-wise adaptive calendar."""
 
-        days = number(
-            days,
-            "Days",
-            1,
-            30
-        )
+        days = number(days, "Days", 1, 30)
 
         day = today()
-
         end = (
             day + dt.timedelta(days=days)
         ).isoformat()
 
         history = self.data.tasks()
 
-        # Tasks already stored in the requested date range.
         actual = [
             task for task in history
-            if (
-                day.isoformat() <= task["date"] < end
-            )
+            if day.isoformat() <= task["date"] < end
         ]
 
-        # Reserve time for all unfinished tasks.
         reserved = {}
 
         for task in history:
-
             if not task["done"]:
-
                 topic_id = task["topic_id"]
 
                 reserved[topic_id] = (
@@ -184,7 +179,6 @@ class PlannerService:
                     + task["minutes"]
                 )
 
-        # Exclude work that is already scheduled.
         ranked = [
             (
                 topic,
@@ -196,7 +190,6 @@ class PlannerService:
             for topic, remaining in self.ranked()
         ]
 
-        # Start tomorrow if there are already tasks scheduled.
         start = (
             day + dt.timedelta(days=1)
             if actual or reserved
@@ -210,9 +203,7 @@ class PlannerService:
             days
         )
 
-        # Return existing tasks and projected tasks.
         return actual + [
-            block
-            for block in projected
+            block for block in projected
             if block["date"] < end
         ]

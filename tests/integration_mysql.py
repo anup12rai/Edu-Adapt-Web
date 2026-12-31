@@ -105,8 +105,21 @@ def main():
                 call("generate")
                 data = call("dashboard")
                 call("generate", expected=400)
+                # Plan the blocks for yesterday and finish them today, one by one and through the topic.
+                import datetime as dt
+                from backend.database.connection import Database
+                today, yesterday = dt.date.today().isoformat(), (dt.date.today() - dt.timedelta(days=1)).isoformat()
+                Database().run("UPDATE tasks SET study_date=?", (yesterday,))
+                assert all(task["completed_on"] is None for task in call("dashboard")["tasks"])
+                call("topic_toggle", {"id":data["tasks"][0]["topic_id"], "done":1})
                 for task in data["tasks"]:
                     call("task_done", {"id":task["id"]})
+                assert all(task["done"] and task["date"] == yesterday and task["completed_on"] == today
+                           for task in call("dashboard")["tasks"])
+                # Databases from earlier versions gain the column and keep their finished tasks.
+                Database().run("ALTER TABLE tasks DROP COLUMN completed_on")
+                initialize()
+                assert all(task["done"] and task["completed_on"] is None for task in call("dashboard")["tasks"])
                 call("generate")
                 assert call("calendar", {"days":7})["events"]
                 assert call("pdf", {"days":30})["pdf"]
