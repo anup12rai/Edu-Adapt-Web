@@ -1,8 +1,8 @@
 function calendarView(){
   const days=app.calendarDays, events=app.events || [];
   const start=new Date(app.data.today+'T12:00:00');
-  const cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="weekday">'+d+'</div>').join('');
-  let grid=cells+'<div></div>'.repeat((start.getDay()+6)%7);
+  const cells=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<div class="weekday">'+d+'</div>').join('');
+  let grid=cells+'<div></div>'.repeat(start.getDay());
   for(let i=0;i<days;i++){
     const day=new Date(start);day.setDate(start.getDate()+i);
     const key=dateKey(day);

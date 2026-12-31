@@ -3,7 +3,7 @@ const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const root=path.join(__dirname,'..','frontend');
 const sample={user:{id:1,name:'Student',email:'student@example.test',daily_minutes:120},
   subjects:[],units:[],topics:[],tasks:[],sessions:[],analysis:[],notifications:[],reflections:[],
-  today:'2026-07-01',week:'2026-06-29'};
+  today:'2026-07-01',week:'2026-06-28'};
 async function check(page){
   const elements=new Map();
   const element=key=>{
@@ -48,6 +48,13 @@ async function check(page){
     const names=[...plan.matchAll(/<b>([^<]+)</g)].map(m=>m[1]).join();
     if(names!=='B,D,E,C'||!dash.includes('<strong>1/4</strong>'))throw Error('Dashboard plan is wrong: '+names);
     if(!dash.includes('2 unfinished blocks')||!dash.includes('No deadlines set'))throw Error('Dashboard reminders are wrong');
+    // Weeks run from Sunday to Saturday; 2026-07-01 is a Wednesday.
+    const calendar=vm.runInContext('calendarView()',context);
+    const labels=[...calendar.matchAll(/class="weekday">(\w+)/g)].map(m=>m[1]).join();
+    const blanks=calendar.split('<div></div>').length-1;
+    if(labels!=='Sun,Mon,Tue,Wed,Thu,Fri,Sat'||blanks!==3)throw Error('Calendar week is wrong: '+labels+' '+blanks);
+    const weeks=vm.runInContext(`app.data.week='2026-12-27';app.data.reflections=[{week:'2026-12-20',note:'x'}];reflectionView()`,context);
+    if(!weeks.includes('This week · Dec 27 – Jan 2<')||!weeks.includes('Dec 20 – Dec 26, 2026'))throw Error('Reflection week is wrong');
   }
 }
 (async()=>{for(const page of ['index','login','register','dashboard'])await check(page);
