@@ -3,90 +3,75 @@ function analyticsView(){
   const d = app.data;
   const days = [];
 
-  // Generate the last 7 days.
+  // Last 7 days.
   for(let i = 6; i >= 0; i--){
     const date = new Date(d.today + 'T12:00:00');
     date.setDate(date.getDate() - i);
     days.push(date);
   }
 
-  // Calculate focus time from study sessions.
-  const values = days.map(date =>
-    d.sessions
-      .filter(s => s.date === dateKey(date))
-      .reduce((total, s) => total + Number(s.minutes), 0)
-  );
+  // Combined daily minutes:
+  // Focus sessions + completed Planner tasks.
+  const values = days.map(date => {
+    const key = dateKey(date);
 
-  const max = Math.max(60, ...values);
+    const focusMinutes = d.sessions
+      .filter(s => s.date === key)
+      .reduce((total, s) => total + Number(s.minutes), 0);
 
-  // Calculate completed task minutes from Planner.
-  const completedValues = days.map(date =>
-    d.tasks
+    const completedMinutes = d.tasks
       .filter(t =>
-        t.date === dateKey(date) &&
+        t.date === key &&
         (
           t.done === true ||
           t.done === 1 ||
           t.done === "1"
         )
       )
-      .reduce((total, t) => total + Number(t.minutes), 0)
-  );
+      .reduce((total, t) => total + Number(t.minutes), 0);
 
-  const completedMax = Math.max(60, ...completedValues);
+    return focusMinutes + completedMinutes;
+  });
+
+  const max = Math.max(60, ...values);
 
   return heading(
     'Analytics',
-    'Review progress, focus time, completed tasks and subject risks.'
+    'Track daily study time and completed tasks.'
   ) +
 
   '<div class="grid">' +
 
-    // Focus Time Graph.
+    // Single combined graph.
     '<section class="card">' +
-      '<h2>Focus time · 7 days</h2>' +
-      '<div class="chart">' +
-
-        days.map((date, i) =>
-          '<div class="bar" title="' + values[i] + ' minutes">' +
-            '<i style="height:' +
-              (values[i] > 0 ? Math.max(2, values[i] / max * 100) : 0) +
-            '%"></i>' +
-            '<span>' +
-              date.toLocaleDateString(undefined, {weekday:'short'}) +
-            '</span>' +
-          '</div>'
-        ).join('') +
-
-      '</div>' +
-    '</section>' +
-
-    // Completed Tasks Graph.
-    '<section class="card">' +
-      '<h2>Completed tasks · 7 days</h2>' +
+      '<h2>Daily study activity · 7 days</h2>' +
       '<div class="chart">' +
 
         days.map((date, i) =>
           '<div class="bar" title="' +
-            completedValues[i] + ' completed minutes">' +
+            values[i] + ' total minutes">' +
 
             '<i style="height:' +
-              (completedValues[i] > 0
-                ? Math.max(2, completedValues[i] / completedMax * 100)
+              (values[i] > 0
+                ? Math.max(2, values[i] / max * 100)
                 : 0) +
             '%"></i>' +
 
             '<span>' +
-              date.toLocaleDateString(undefined, {weekday:'short'}) +
+              date.toLocaleDateString(undefined, {
+                weekday: 'short'
+              }) +
             '</span>' +
 
           '</div>'
         ).join('') +
 
       '</div>' +
+
+      '<p class="small">Includes focus session minutes and completed Planner task minutes.</p>' +
     '</section>' +
 
-    // Subject Progress.
+    // Subject progress.
     '<section class="card">' +
       '<h2>Subject progress</h2>' +
       progressList(d.analysis) +
@@ -94,7 +79,7 @@ function analyticsView(){
 
   '</div>' +
 
-  // Risk and Recommendations.
+  // Risk and recommendations.
   '<section class="card" style="margin-top:18px">' +
     '<h2>Risk and recommendations</h2>' +
 
