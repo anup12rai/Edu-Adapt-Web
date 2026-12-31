@@ -1,5 +1,5 @@
 const page=(location.pathname.split('/').pop()||'index.html').replace('.html','');
-const app={data:null,events:[],calendarDays:30,calendarLoading:false,modalExtra:{}};
+const app={data:null,events:[],calendarDays:30,calendarLoading:false,plannerTab:'today',modalExtra:{}};
 const root=document.querySelector('#app');
 const dialog=document.querySelector('#dialog');
 const navigation=[['dashboard','Dashboard'],['subjects','Subjects'],['planner','Planner'],['calendar','Calendar'],
@@ -78,6 +78,7 @@ async function actionClick(action,id){
    
 case 'generate':
   await request('generate');
+  app.plannerTab='today';
   await refresh();
   notify('Today’s plan generated.');
   return;
@@ -92,6 +93,8 @@ case 'task_done': {
   return;
 }
 
+    case 'planner_tab':
+      app.plannerTab=id;render();document.querySelector('.tab[data-id="'+id+'"]').focus();return;
     case 'calendar7':case 'calendar30':
       app.calendarDays=action==='calendar7'?7:30;app.calendarLoading=true;render();
       try{await loadCalendar()}finally{app.calendarLoading=false;render()}return;

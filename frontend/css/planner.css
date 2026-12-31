@@ -1,3 +1,7 @@
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tab{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--muted);padding:10px 16px;font-weight:650}
+.tab:hover{color:var(--ink)}
+.tab[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-dark)}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .weekday{text-align:center;font-size:12px;color:var(--muted);font-weight:700}
 .day{min-height:82px;background:var(--day);border:1px solid var(--line);border-radius:8px;padding:7px;overflow-wrap:anywhere;font-size:12px}
