@@ -25,6 +25,8 @@
   --error-wash:#fff0ef;
   --error-line:#f1c7c4;
   --toast:#18383b;
+  --scroll:#bccfc6;
+  --scroll-hover:#86a99b;
   --radius:16px;
   --shadow:0 4px 18px rgba(25,46,53,.05);
 }
@@ -56,5 +58,7 @@
   --error-wash:#3a2120;
   --error-line:#6b3733;
   --toast:#2b4448;
+  --scroll:#35494c;
+  --scroll-hover:#55706f;
   --shadow:0 4px 18px rgba(0,0,0,.25);
 }

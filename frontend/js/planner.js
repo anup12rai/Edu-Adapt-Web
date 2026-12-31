@@ -1,5 +1,8 @@
 // A finished block belongs to the day it was completed, an unfinished one to the day it was planned.
 function taskDay(task){return task.done?(task.completed_on||task.date):task.date}
+function overdueTasks(){return app.data.tasks.filter(t=>!t.done&&t.date<app.data.today)}
+// Unfinished blocks first, so a new plan is visible without scrolling.
+function todayTasks(){return app.data.tasks.filter(t=>taskDay(t)===app.data.today).sort((a,b)=>a.done-b.done)}
 function plannerCard(title,tasks,badge,message){
   return '<section class="card"><div class="section-head"><h2>'+e(title)+'</h2>'+badge+'</div>'+
     (tasks.length?taskList(tasks):empty(message))+'</section>';
@@ -8,9 +11,7 @@ function plannerToday(){
   const d=app.data, date=new Date(d.today+'T12:00:00');
   date.setDate(date.getDate()-1);
   const yesterday=dateKey(date);
-  // Unfinished blocks first, so a new plan is visible without scrolling.
-  const tasks=d.tasks.filter(t=>taskDay(t)===d.today).sort((a,b)=>a.done-b.done);
-  const overdue=d.tasks.filter(t=>!t.done&&t.date<d.today);
+  const tasks=todayTasks(), overdue=overdueTasks();
   const dates=[...new Set(overdue.map(t=>t.date))].sort().reverse();
   const done=tasks.filter(t=>t.done).length;
   return plannerCard('Today · '+formatDate(d.today),tasks,tasks.length?'<span class="badge">'+done+' of '+tasks.length+' done</span>':'',
